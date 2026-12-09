@@ -134,7 +134,16 @@
   }
 
   function txt(val) {
-    return localizedText(val, store.lang);
+    let text = localizedText(val, store.lang);
+    if (store.lang === 'kk' && val && typeof val === 'object') {
+      // Barrier messages may contain embedded names from the engine's Russian text.
+      for (const item of [...store.state.sessions, ...store.state.rooms, ...store.state.resources]) {
+        const ru = localizedText(item.title || item.name, 'ru');
+        const kk = localizedText(item.title || item.name, 'kk');
+        if (ru && kk && ru !== kk) text = text.replaceAll(ru, kk);
+      }
+    }
+    return text;
   }
 
   function showToast(msg) {
@@ -738,6 +747,15 @@
             .join('')}</div>`;
 
     panel.innerHTML = `
+      <div class="onboarding-strip" role="region" aria-label="BIRGE">
+        <p class="onboarding-problem">${esc(t(lang, 'onboardingProblem'))}</p>
+        <div class="onboarding-steps">
+          <span>${esc(t(lang, 'onboardingStep1'))}</span>
+          <span>${esc(t(lang, 'onboardingStep2'))}</span>
+          <span>${esc(t(lang, 'onboardingStep3'))}</span>
+        </div>
+      </div>
+
       <div class="action-toolbar">
         <div class="action-group">
           <button type="button" class="btn btn-navy" id="btn-recalc">${esc(t(lang, 'recalcBtn'))}</button>
@@ -769,6 +787,8 @@
           t(lang, 'simRestoreVenue')
         )}</button>
       </div>
+
+      ${renderTimeline()}
 
       <div class="panel">
         <div class="panel-header">
@@ -830,8 +850,6 @@
         </div>
         ${plansBody}
       </div>
-
-      ${renderTimeline()}
 
       <div class="panel">
         <div class="panel-header">
