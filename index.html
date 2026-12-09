@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>BIRGE — Инклюзивный оптимизатор мероприятий</title>
-    <link rel="stylesheet" href="styles.css?v=1e14e768" />
+    <link rel="stylesheet" href="styles.css?v=stage3a" />
   </head>
   <body>
     <a href="#main-content" id="skip-link" class="skip-link">Перейти к основному содержанию</a>
@@ -44,6 +44,7 @@
             <button type="button" id="lang-kk" class="lang-btn" aria-pressed="false">ҚАЗ</button>
           </div>
 
+          <button type="button" id="new-event-btn" class="btn btn-ghost-light btn-sm">Новое мероприятие</button>
           <button type="button" id="reset-demo-btn" class="btn btn-ghost-light btn-sm">
             Сбросить демо
           </button>
@@ -83,11 +84,13 @@
       <section id="panel-participants" role="tabpanel" aria-labelledby="tab-btn-participants" hidden></section>
     </main>
 
+    <section id="print-plan" class="print-plan" aria-hidden="true"></section>
+
     <div id="toast-region" aria-live="polite" class="sr-only"></div>
     <div id="toast-visual" class="toast" hidden></div>
 
     <script src="logic.js"></script>
-    <script src="i18n.js?v=de6e5f22"></script>
-    <script src="app.js?v=002e3079"></script>
+    <script src="i18n.js?v=stage3a"></script>
+    <script src="app.js?v=stage3a"></script>
   </body>
 </html>

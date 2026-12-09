@@ -217,6 +217,135 @@
     return t(store.lang, map[cat] || 'categoryVenue');
   }
 
+  // --- Organizer outputs: blank event, action plan from real barriers, printable plan ---
+  function createBlankState() {
+    return {
+      version: 2,
+      event: {
+        title: { ru: t('ru', 'newEventDefaultTitle'), kk: t('kk', 'newEventDefaultTitle') },
+        date: new Date().toISOString().slice(0, 10),
+        defaultBufferMin: 10,
+        entranceStatus: 'unconfirmed',
+        restroomStatus: 'unconfirmed',
+        evacuationStatus: 'unconfirmed'
+      },
+      rooms: [],
+      resources: [],
+      participants: [],
+      sessions: []
+    };
+  }
+
+  const ACTION_TAB = { venue: 'venues', room: 'venues', resource: 'venues', capacity: 'venues', time: 'schedule', dependency: 'schedule' };
+
+  function nameOf(list, id, field) {
+    const item = list.find((x) => x.id === id);
+    return item ? txt(item[field]) : id;
+  }
+
+  function buildActionPlan() {
+    const st = store.state;
+    const setup = [];
+    if (!st.sessions.length) setup.push({ key: 'setupSessions', tab: 'schedule' });
+    if (!st.rooms.length) setup.push({ key: 'setupRooms', tab: 'venues' });
+    if (!st.participants.length) setup.push({ key: 'setupParticipants', tab: 'participants' });
+
+    let planAction = null;
+    if (currentEval.barrierCount > 0 && currentOpt && currentOpt.feasible) {
+      currentOpt.plans.forEach((plan) => {
+        const after = evaluateState(applyPlanToState(st, plan)).barrierCount;
+        if (after < currentEval.barrierCount && (!planAction || after < planAction.after)) planAction = { plan, after };
+      });
+    }
+
+    const groups = new Map();
+    currentEval.barriers.forEach((b) => {
+      const fix = txt(b.remediation);
+      const key = b.category + '|' + fix;
+      if (!groups.has(key)) groups.set(key, { category: b.category, fix, messages: new Set(), participants: new Set(), sessions: new Set() });
+      const g = groups.get(key);
+      g.messages.add(txt(b.message));
+      (b.participantIds || []).forEach((id) => g.participants.add(id));
+      (b.sessionIds || []).forEach((id) => g.sessions.add(id));
+    });
+    const items = [...groups.values()].sort(
+      (a, b) => b.participants.size - a.participants.size || (b.category === 'venue') - (a.category === 'venue')
+    );
+    return { setup, planAction, items };
+  }
+
+  function renderActionPlan() {
+    const lang = store.lang;
+    const ap = buildActionPlan();
+    const goto = (tab) => `<button type="button" class="btn btn-secondary btn-sm" data-goto-tab="${tab}">${esc(t(lang, 'actionGoTo'))}</button>`;
+    const rows = [];
+    ap.setup.forEach((s) => rows.push(`<li class="action-item"><div><span class="badge badge-warn">${esc(t(lang, 'actionSetupBadge'))}</span><p class="action-fix">${esc(t(lang, s.key))}</p></div>${goto(s.tab)}</li>`));
+    if (ap.planAction) {
+      rows.push(`<li class="action-item action-item-plan"><div><span class="badge badge-ok">${esc(t(lang, 'actionOptimizerBadge'))}</span>
+        <p class="action-fix">${esc(t(lang, 'actionApplyPlan'))} «${esc(txt(ap.planAction.plan.title))}»: ${currentEval.barrierCount} → ${ap.planAction.after} ${esc(t(lang, 'metricBarriers').toLowerCase())}</p></div>
+        <button type="button" class="btn btn-primary btn-sm" data-apply-plan="${esc(ap.planAction.plan.id)}">${esc(t(lang, 'planApplyBtn'))}</button></li>`);
+    }
+    ap.items.forEach((g) => {
+      const sessions = [...g.sessions].map((id) => nameOf(store.state.sessions, id, 'title')).join(', ');
+      rows.push(`<li class="action-item"><div>
+        <span class="badge badge-bad">${esc(categoryLabel(g.category))}</span>
+        ${g.participants.size ? `<span class="badge badge-navy">${esc(t(lang, 'actionAffects'))}: ${g.participants.size}</span>` : ''}
+        <p class="action-fix">${esc(g.fix)}</p>
+        <p class="action-why">${esc([...g.messages].join(' '))}${sessions ? ` · ${esc(sessions)}` : ''}</p>
+      </div>${goto(ACTION_TAB[g.category] || 'schedule')}</li>`);
+    });
+    const body = rows.length
+      ? `<ol class="action-list">${rows.join('')}</ol>`
+      : `<div class="all-clear-card"><p style="margin:0;">✓ ${esc(t(lang, currentApprovalStatus.status === 'approved' ? 'actionDoneApproved' : 'actionDoneApprove'))}</p></div>`;
+    return `<div class="panel" id="action-plan">
+      <div class="panel-header"><div><h2 class="panel-title">${esc(t(lang, 'actionPlanTitle'))}</h2>
+      <p class="panel-sub">${esc(t(lang, 'actionPlanSub'))}</p></div></div>${body}</div>`;
+  }
+
+  function buildPrintPlan() {
+    const lang = store.lang;
+    const st = store.state;
+    const ev = st.event;
+    const appr = currentApprovalStatus;
+    const fmtDate = (iso) => (iso ? new Date(iso).toLocaleString(lang === 'kk' ? 'kk-KZ' : 'ru-RU') : '');
+    let apprText = t(lang, 'statusNotApproved') + ' — ' + t(lang, 'printDraftNote');
+    if (appr.status === 'approved') apprText = `${t(lang, 'statusApproved')}: ${fmtDate(appr.approvedAt)} · ${txt(appr.planTitle)}`;
+    else if (appr.status === 'invalidated') apprText = `${t(lang, 'statusInvalidated')} (${t(lang, 'printChanges')}: ${appr.changes.length}) — ${t(lang, 'printReapprove')}`;
+    const sorted = st.sessions.slice().sort((a, b) => (minutes(a.start) || 0) - (minutes(b.start) || 0));
+    const sessionRows = sorted.map((s) => {
+      const status = currentEval.sessionStatuses.find((x) => x.id === s.id);
+      const count = st.participants.filter((p) => (p.sessionIds || []).includes(s.id)).length;
+      return `<tr><td>${esc(s.start)}–${esc(s.end)}</td><td>${esc(txt(s.title))}</td><td>${esc(nameOf(st.rooms, s.roomId, 'name'))}</td>
+        <td>${esc((s.resourceIds || []).map((id) => nameOf(st.resources, id, 'name')).join(', ') || '—')}</td><td>${count}</td>
+        <td>${esc(status && status.ok ? t(lang, 'okBadge') : t(lang, 'blockedBadge'))}</td></tr>`;
+    }).join('');
+    const resRows = st.resources.map((r) => `<tr><td>${esc(txt(r.name))}</td><td>${esc(statusText(r.status))}</td><td>${esc(r.quantity)}</td>
+      <td>${esc(st.sessions.filter((s) => (s.resourceIds || []).includes(r.id)).map((s) => txt(s.title)).join(', ') || '—')}</td></tr>`).join('');
+    const roomRows = st.rooms.map((r) => `<tr><td>${esc(txt(r.name))}</td><td>${esc(r.capacity)}</td><td>${esc(statusText(r.stepFreePath))}</td></tr>`).join('');
+    const ap = buildActionPlan();
+    const actions = ap.items.map((g) => `<li>${esc(g.fix)}</li>`).join('');
+    const empty = (cols) => `<tr><td colspan="${cols}">—</td></tr>`;
+    return `
+      <h1>${esc(txt(ev.title))}</h1>
+      <p>${esc(t(lang, 'eventDateLabel'))}: <strong>${esc(ev.date)}</strong> · ${esc(t(lang, 'printGenerated'))}: ${esc(fmtDate(new Date().toISOString()))}</p>
+      <p class="print-approval print-${esc(appr.status)}"><strong>${esc(apprText)}</strong></p>
+      <p>${esc(t(lang, 'metricBarriers'))}: <strong>${currentEval.barrierCount}</strong> · ${esc(t(lang, 'metricAccommodated'))}: <strong>${currentEval.accommodatedParticipants} / ${currentEval.totalParticipants}</strong> · ${esc(t(lang, 'metricExcluded'))}: <strong>0</strong></p>
+      <h2>${esc(t(lang, 'printSchedule'))}</h2>
+      <table><thead><tr><th>${esc(t(lang, 'printTime'))}</th><th>${esc(t(lang, 'printSession'))}</th><th>${esc(t(lang, 'printRoom'))}</th><th>${esc(t(lang, 'printResources'))}</th><th>${esc(t(lang, 'printProfiles'))}</th><th>${esc(t(lang, 'printStatus'))}</th></tr></thead><tbody>${sessionRows || empty(6)}</tbody></table>
+      <h2>${esc(t(lang, 'printResources'))}</h2>
+      <table><thead><tr><th>${esc(t(lang, 'printName'))}</th><th>${esc(t(lang, 'printStatus'))}</th><th>${esc(t(lang, 'printQty'))}</th><th>${esc(t(lang, 'printUsedIn'))}</th></tr></thead><tbody>${resRows || empty(4)}</tbody></table>
+      <h2>${esc(t(lang, 'printVenue'))}</h2>
+      <ul>
+        <li>${esc(t(lang, 'printEntrance'))}: ${esc(statusText(ev.entranceStatus))}</li>
+        <li>${esc(t(lang, 'printRestroom'))}: ${esc(statusText(ev.restroomStatus))}</li>
+        <li>${esc(t(lang, 'printEvacuation'))}: ${esc(statusText(ev.evacuationStatus))}</li>
+      </ul>
+      <table><thead><tr><th>${esc(t(lang, 'printRoom'))}</th><th>${esc(t(lang, 'printCapacity'))}</th><th>${esc(t(lang, 'printStepFree'))}</th></tr></thead><tbody>${roomRows || empty(3)}</tbody></table>
+      <h2>${esc(t(lang, 'actionPlanTitle'))}</h2>
+      ${actions ? `<ol>${actions}</ol>` : `<p>${esc(t(lang, 'printNoActions'))}</p>`}
+      <p class="print-foot">${esc(t(lang, 'privacyBanner'))}</p>`;
+  }
+
   function renderGlobalChrome() {
     const lang = store.lang;
     const story = STORY[lang];
@@ -238,6 +367,8 @@
 
     const resetBtn = document.getElementById('reset-demo-btn');
     if (resetBtn) resetBtn.textContent = t(lang, 'resetDemo');
+    const newEventBtn = document.getElementById('new-event-btn');
+    if (newEventBtn) newEventBtn.textContent = t(lang, 'newEventBtn');
 
     const privacy = document.getElementById('privacy-text');
     if (privacy) privacy.textContent = t(lang, 'privacyBanner');
@@ -760,8 +891,9 @@
         <div class="action-group">
           <button type="button" class="btn btn-navy" id="btn-recalc">${esc(t(lang, 'recalcBtn'))}</button>
           <button type="button" class="btn btn-primary" id="btn-approve" ${
-            currentEval.isApprovable ? '' : 'disabled'
+            currentEval.isApprovable && store.state.sessions.length ? '' : 'disabled'
           }>${esc(t(lang, 'approveBtn'))}</button>
+          <button type="button" class="btn btn-secondary" id="btn-print-plan">${esc(t(lang, 'printPlanBtn'))}</button>
           <button type="button" class="btn btn-secondary" id="btn-save-baseline">${esc(
             t(lang, 'saveBaselineBtn')
           )}</button>
@@ -787,6 +919,8 @@
           t(lang, 'simRestoreVenue')
         )}</button>
       </div>
+
+      ${renderActionPlan()}
 
       ${renderTimeline()}
 
@@ -1353,6 +1487,19 @@
       showToast(t(store.lang, 'resetToast'));
     });
 
+    document.getElementById('new-event-btn').addEventListener('click', () => {
+      if (!window.confirm(t(store.lang, 'newEventConfirm'))) return;
+      const prevLang = store.lang;
+      store = createInitialStore();
+      store.lang = prevLang;
+      store.state = createBlankState();
+      store.baselineSessions = [];
+      store.selectedSessionId = null;
+      store.activeTab = 'schedule';
+      commitAndRender();
+      showToast(t(store.lang, 'newEventToast'));
+    });
+
     // Accessible Tabs (click + arrow keys)
     const tabNav = document.getElementById('tabs-nav');
     tabNav.addEventListener('click', (e) => {
@@ -1425,7 +1572,7 @@
       }
 
       if (target.id === 'btn-approve') {
-        if (currentEval && currentEval.isApprovable) {
+        if (currentEval && currentEval.isApprovable && store.state.sessions.length) {
           store.approvalRecord = createApprovalRecord(
             store.state,
             currentEval,
@@ -1434,6 +1581,20 @@
           commitAndRender();
           showToast(t(store.lang, 'approvedToast'));
         }
+        return;
+      }
+
+      if (target.id === 'btn-print-plan') {
+        const sheet = document.getElementById('print-plan');
+        sheet.innerHTML = buildPrintPlan();
+        window.print();
+        return;
+      }
+
+      if (target.dataset.gotoTab) {
+        store.activeTab = target.dataset.gotoTab;
+        commitAndRender();
+        document.getElementById('tabs-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
 
