@@ -25,12 +25,12 @@
   let toastTimer = null;
   const STORY = {
     ru: {
-      eyebrow: 'Доступное событие начинается с проверяемого плана',
+      eyebrow: 'Для педагогов, которые проводят групповые занятия детей',
       title: 'Найдите барьеры участия детей до начала мероприятия.',
       lead: 'BIRGE сверяет программу, залы и ресурсы с обязательными условиями каждого участника, показывает, что мешает, и выдаёт план действий и печатный план для команды. Никого не исключаем ради удобного расписания.',
       proofTitle: 'План, который можно проверить',
       proofText: 'Детерминированная оптимизация ограничений. Без чат-бота, каталога и выдуманных рекомендаций. Решение остаётся за организатором.',
-      start: 'Запустить демо · до 90 секунд', explore: 'Изучить рабочую панель',
+      start: 'Запустить демо · до 90 секунд', explore: 'Методология, ограничения и пилот',
       steps: ['Исходные барьеры', 'Расчёт', 'Применение', 'Утверждение', 'Закрытие зала', 'Новый план'],
       detail: [
         'Посмотрите на исходные барьеры. Ни одно обязательное условие участника нельзя убрать ради удобного расписания.',
@@ -49,12 +49,12 @@
       family: 'Для семьи: требования участия остаются обязательными; статус подтверждает организатор после проверки на месте.'
     },
     kk: {
-      eyebrow: 'Қолжетімді іс-шара тексерілетін жоспардан басталады',
+      eyebrow: 'Балалардың топтық сабақтарын өткізетін педагогтарға',
       title: 'Балалардың қатысуына кедергілерді іс-шара басталмай тұрып табыңыз.',
       lead: 'BIRGE бағдарламаны, залдар мен ресурстарды әр қатысушының міндетті шарттарымен салыстырады, не кедергі келтіретінін көрсетеді және командаға іс-қимыл жоспары мен басып шығаруға арналған жоспар береді. Ыңғайлы кесте үшін ешкім шеттетілмейді.',
       proofTitle: 'Тексеруге болатын жоспар',
       proofText: 'Шектеулерге негізделген детерминдік оңтайландыру. Чат-бот та, каталог та емес. Соңғы шешімді ұйымдастырушы қабылдайды.',
-      start: 'Демоны бастау · 90 секундқа дейін', explore: 'Жұмыс панелін қарау',
+      start: 'Демоны бастау · 90 секундқа дейін', explore: 'Әдістеме, шектеулер және пилот',
       steps: ['Бастапқы кедергілер', 'Есептеу', 'Қолдану', 'Бекіту', 'Залды жабу', 'Жаңа жоспар'],
       detail: [
         'Бастапқы кедергілерді қараңыз. Ыңғайлы кесте үшін қатысушының міндетті талабын алып тастауға болмайды.',
@@ -73,6 +73,81 @@
       family: 'Отбасы үшін: қатысу талаптары міндетті болып қалады; ұйымдастырушы жағдайды орында тексерген соң мәртебені растайды.'
     }
   };
+
+  const ABOUT = {
+ "ru": {
+  "title": "Методология, данные и пилот",
+  "lead": "Что именно считает BIRGE, где его границы и как проверить пользу в реальной школе.",
+  "method": [
+   "Как считает BIRGE",
+   [
+    "Правила, а не прогноз: каждый барьер — проверка конкретного условия (вход, санузел, эвакуация, безбарьерный путь, шум, ресурсы, перерывы, вместимость, порядок встреч).",
+    "Оптимизатор ищет сдвиги времени и смену залов. Требования участников он не снимает и никого не исключает.",
+    "Утверждение фиксирует снимок плана. Любое изменение данных автоматически снимает утверждение."
+   ]
+  ],
+  "limits": [
+   "Ограничения",
+   [
+    "BIRGE не гарантирует доступность: статус «Подтверждён» ставит организатор после проверки на месте.",
+    "Потребность пользователей пока не подтверждена интервью — это гипотеза, которую проверит пилот.",
+    "Результаты демо получены на синтетических данных."
+   ]
+  ],
+  "data": [
+   "Данные",
+   [
+    "Только обезличенные профили условий участия — без имён, диагнозов и медицинских сведений.",
+    "Всё хранится локально в этом браузере (localStorage). Сервера и аналитики нет."
+   ]
+  ],
+  "pilot": [
+   "Предлагаемый пилот",
+   [
+    "Подготовка: 2–3 педагога школы или детского центра описывают одно реальное групповое занятие обезличенными профилями.",
+    "Проверка: барьеры, найденные BIRGE заранее, сравниваются с тем, что команда заметила на самом занятии.",
+    "Измерения: время подготовки плана, число найденных и пропущенных барьеров, понятность чек-листа (опрос педагогов).",
+    "Решение по итогам: продолжить, доработать или остановить. Партнёры пилота пока не определены."
+   ]
+  ]
+ },
+ "kk": {
+  "title": "Әдістеме, деректер және пилот",
+  "lead": "BIRGE нені есептейді, оның шектеулері қандай және пайдасын нақты мектепте қалай тексеруге болады.",
+  "method": [
+   "BIRGE қалай есептейді",
+   [
+    "Ережелер, болжам емес: әр кедергі — нақты шартты тексеру (кіреберіс, дәретхана, эвакуация, кедергісіз жол, шу, ресурстар, үзілістер, сыйымдылық, кездесулер реті).",
+    "Оңтайландырғыш уақытты жылжытуды және залды ауыстыруды іздейді. Қатысушылардың талаптарын алып тастамайды және ешкімді шеттетпейді.",
+    "Бекіту жоспардың суретін сақтайды. Деректердегі кез келген өзгеріс бекітуді автоматты түрде жояды."
+   ]
+  ],
+  "limits": [
+   "Шектеулер",
+   [
+    "BIRGE қолжетімділікке кепілдік бермейді: «Расталды» мәртебесін ұйымдастырушы орында тексергеннен кейін қояды.",
+    "Пайдаланушылардың қажеттілігі әлі сұхбаттармен расталмаған — бұл пилотта тексерілетін болжам.",
+    "Демо нәтижелері синтетикалық деректерде алынған."
+   ]
+  ],
+  "data": [
+   "Деректер",
+   [
+    "Тек қатысу шарттарының иесіздендірілген профильдері — аты-жөнсіз, диагнозсыз және медициналық мәліметсіз.",
+    "Барлығы осы браузерде жергілікті сақталады (localStorage). Сервер мен аналитика жоқ."
+   ]
+  ],
+  "pilot": [
+   "Ұсынылатын пилот",
+   [
+    "Дайындық: мектептің немесе балалар орталығының 2–3 педагогы бір нақты топтық сабақты иесіздендірілген профильдермен сипаттайды.",
+    "Тексеру: BIRGE алдын ала тапқан кедергілер команданың сабақ кезінде байқағандарымен салыстырылады.",
+    "Өлшеу: жоспарды дайындау уақыты, табылған және өткізіп алынған кедергілер саны, чек-парақтың түсініктілігі (педагогтар сауалнамасы).",
+    "Нәтиже бойынша шешім: жалғастыру, жетілдіру немесе тоқтату. Пилот серіктестері әлі анықталмаған."
+   ]
+  ]
+ }
+};
 
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -323,9 +398,10 @@
       <td>${esc(st.sessions.filter((s) => (s.resourceIds || []).includes(r.id)).map((s) => txt(s.title)).join(', ') || '—')}</td></tr>`).join('');
     const roomRows = st.rooms.map((r) => `<tr><td>${esc(txt(r.name))}</td><td>${esc(r.capacity)}</td><td>${esc(statusText(r.stepFreePath))}</td></tr>`).join('');
     const ap = buildActionPlan();
-    const actions = ap.items.map((g) => `<li>${esc(g.fix)}</li>`).join('');
+    const actions = ap.items.map((g) => `<li><span class="print-box" aria-hidden="true">☐</span> ${esc(g.fix)}</li>`).join('');
     const empty = (cols) => `<tr><td colspan="${cols}">—</td></tr>`;
     return `
+      ${store.isCustom ? '' : `<p class="print-demo">${esc(t(lang, 'printDemoLabel'))}</p>`}
       <h1>${esc(txt(ev.title))}</h1>
       <p>${esc(t(lang, 'eventDateLabel'))}: <strong>${esc(ev.date)}</strong> · ${esc(t(lang, 'printGenerated'))}: ${esc(fmtDate(new Date().toISOString()))}</p>
       <p class="print-approval print-${esc(appr.status)}"><strong>${esc(apprText)}</strong></p>
@@ -363,6 +439,10 @@
       .map((n) => `<li><span class="step-num">0${n}</span><strong>${esc(t(lang, 'howStep' + n))}</strong><p>${esc(t(lang, 'howStep' + n + 'Text'))}</p></li>`)
       .join('');
     renderGuide();
+    renderAbout();
+    const modeBadge = document.getElementById('mode-badge');
+    modeBadge.textContent = t(lang, store.isCustom ? 'modeCustom' : 'modeDemo');
+    modeBadge.className = 'mode-badge ' + (store.isCustom ? 'mode-custom' : 'mode-demo');
     document.documentElement.lang = lang;
     document.title = t(lang, 'appTitle');
 
@@ -497,6 +577,25 @@
     }
   }
 
+  function renderAbout() {
+    const a = ABOUT[store.lang];
+    const list = (items, tag) => `<${tag}>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</${tag}>`;
+    const col = (key, tag) => `<div class="about-col"><h3>${esc(a[key][0])}</h3>${list(a[key][1], tag || 'ul')}</div>`;
+    document.getElementById('about').innerHTML = `
+      <div class="about-head"><p class="eyebrow">BIRGE · ${esc(t(store.lang, 'aboutEyebrow'))}</p><h2 id="about-title">${esc(a.title)}</h2><p>${esc(a.lead)}</p></div>
+      <div class="about-grid">
+        ${col('method')}${col('limits')}
+        <div class="about-col">${col('data').replace(/^<div class="about-col">|<\/div>$/g, '')}
+          <div class="data-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="export-data-btn">${esc(t(store.lang, 'exportData'))}</button>
+            <label class="btn btn-secondary btn-sm file-btn">${esc(t(store.lang, 'importData'))}<input type="file" id="import-data-input" accept="application/json,.json" /></label>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="delete-data-btn">${esc(t(store.lang, 'deleteData'))}</button>
+          </div>
+        </div>
+        ${col('pilot', 'ol')}
+      </div>`;
+  }
+
   function renderGuide() {
     const guide = document.getElementById('demo-guide');
     const step = store.guideStep;
@@ -505,7 +604,7 @@
     const s = STORY[store.lang];
     const outcome = store.demoScenario === 'closure' && currentOpt.feasible && currentApprovalStatus.status === 'invalidated'
       ? s.closureOutcome : store.demoScenario === 'shortage' && !currentOpt.feasible ? s.shortageOutcome : '';
-    guide.innerHTML = `<div class="guide-top"><span class="eyebrow">BIRGE / DEMO</span><span>${Math.min(step + 1, 6)} / 6</span></div>
+    guide.innerHTML = `<div class="guide-top"><span class="eyebrow">${esc(t(store.lang, 'judgeDemo'))}</span><span>${Math.min(step + 1, 6)} / 6</span></div>
       <div class="guide-progress" aria-label="${esc(s.steps[step])}">${s.steps.map((label, i) => `<span class="${i <= step ? 'done' : ''}" title="${esc(label)}"></span>`).join('')}</div>
       <h2 id="guide-title">${esc(store.demoScenario === 'shortage' ? s.shortageTitle : s.steps[step])}</h2><p>${esc(s.detail[step])}</p>
       ${outcome ? `<p class="guide-outcome" role="status">${esc(outcome)} <strong>${esc(s.feasibleCount)}: ${currentOpt.plans.length}</strong></p>` : ''}
@@ -634,12 +733,18 @@
     `;
   }
 
+  function movedFrom(id) {
+    const b = store.baselineSessions.find((x) => x.id === id);
+    const c = store.state.sessions.find((x) => x.id === id);
+    return b && c && (b.start !== c.start || b.end !== c.end || b.roomId !== c.roomId) ? b : null;
+  }
+
   function renderTimeline() {
     const lang = store.lang;
     const sessions = store.timelineView === 'before' ? store.baselineSessions : store.state.sessions;
     const evalForView = store.timelineView === 'before' ? baselineEval : currentEval;
 
-    const validTimes = sessions
+    const validTimes = (store.timelineView === 'after' ? sessions.concat(store.baselineSessions) : sessions)
       .map((s) => ({ start: minutes(s.start), end: minutes(s.end) }))
       .filter((x) => Number.isFinite(x.start) && Number.isFinite(x.end) && x.end > x.start);
 
@@ -663,6 +768,17 @@
     const rowsHtml = store.state.rooms
       .map((room) => {
         const roomSessions = sessions.filter((s) => s.roomId === room.id);
+        const ghostsHtml = store.timelineView === 'after'
+          ? store.baselineSessions
+              .filter((b) => b.roomId === room.id && movedFrom(b.id))
+              .map((b) => {
+                const st = minutes(b.start);
+                const en = minutes(b.end);
+                if (!Number.isFinite(st) || !Number.isFinite(en) || en <= st) return '';
+                return `<span class="timeline-ghost" aria-hidden="true" style="left:${(((st - minMin) / span) * 100).toFixed(2)}%; width:${Math.max(8, ((en - st) / span) * 100).toFixed(2)}%">${esc(b.start)}</span>`;
+              })
+              .join('')
+          : '';
         const blocksHtml = roomSessions
           .map((s) => {
             const st = minutes(s.start);
@@ -673,16 +789,18 @@
             const sStat = evalForView.sessionStatuses.find((x) => x.id === s.id);
             const hasBarrier = sStat && sStat.barrierCount > 0;
             const selected = store.selectedSessionId === s.id;
+            const prev = store.timelineView === 'after' ? movedFrom(s.id) : null;
             return `
               <button
                 type="button"
-                class="timeline-block ${hasBarrier ? 'blocked' : ''} ${selected ? 'selected' : ''}"
+                class="timeline-block ${hasBarrier ? 'blocked' : ''} ${selected ? 'selected' : ''} ${prev ? 'moved' : ''}"
                 data-select-session="${esc(s.id)}"
                 style="left:${left.toFixed(2)}%; width:${width.toFixed(2)}%"
                 aria-pressed="${selected}"
               >
                 <span class="timeline-block-time">${esc(s.start)}–${esc(s.end)}</span>
                 <span class="timeline-block-title">${esc(txt(s.title))}</span>
+                ${prev ? `<span class="timeline-block-prev">${esc(t(lang, 'wasLabel'))} ${esc(prev.start)}${prev.roomId !== s.roomId ? ' · ' + esc(nameOf(store.state.rooms, prev.roomId, 'name')) : ''}</span>` : ''}
               </button>
             `;
           })
@@ -694,7 +812,7 @@
               <span class="timeline-room-name">${esc(txt(room.name))}</span>
               <span class="badge ${statusBadgeClass(room.stepFreePath)}">${esc(statusText(room.stepFreePath))}</span>
             </div>
-            <div class="timeline-track">${blocksHtml}</div>
+            <div class="timeline-track">${ghostsHtml}${blocksHtml}</div>
           </div>
         `;
       })
@@ -755,10 +873,10 @@
           <div class="action-group">
             <button type="button" class="btn btn-sm ${
               store.timelineView === 'before' ? 'btn-navy' : 'btn-secondary'
-            }" data-timeline-view="before">${esc(t(lang, 'timelineViewBefore'))}</button>
+            }" aria-pressed="${store.timelineView === 'before'}" data-timeline-view="before">${esc(t(lang, 'timelineViewBefore'))}</button>
             <button type="button" class="btn btn-sm ${
               store.timelineView === 'after' ? 'btn-navy' : 'btn-secondary'
-            }" data-timeline-view="after">${esc(t(lang, 'timelineViewAfter'))}</button>
+            }" aria-pressed="${store.timelineView === 'after'}" data-timeline-view="after">${esc(t(lang, 'timelineViewAfter'))}</button>
           </div>
         </div>
         <div class="timeline-wrap">
@@ -770,6 +888,7 @@
             ${rowsHtml}
           </div>
         </div>
+        ${store.timelineView === 'after' && store.state.sessions.some((x) => movedFrom(x.id)) ? `<p class="timeline-legend"><span class="legend-ghost" aria-hidden="true"></span>${esc(t(lang, 'timelineGhostLegend'))}</p>` : ''}
         ${inspectorHtml}
       </div>
     `;
@@ -910,7 +1029,7 @@
         </div>
       </div>
 
-      <div class="sim-strip" role="group" aria-label="${esc(t(lang, 'simTitle'))}">
+      <div class="sim-strip" role="group" aria-label="${esc(t(lang, 'simTitle'))}" ${store.isCustom ? 'hidden' : ''}>
         <span class="sim-label">${esc(t(lang, 'simTitle'))}</span>
         <button type="button" class="btn btn-secondary btn-sm" data-sim="resource-shortage">${esc(STORY[lang].shortageButton)}</button>
         <button type="button" class="btn btn-secondary btn-sm" data-sim="break-restroom">${esc(
@@ -1410,6 +1529,7 @@
           <div>
             <h2 class="panel-title">${esc(t(lang, 'participantsTitle'))}</h2>
             <p class="panel-sub">${esc(t(lang, 'participantsHint'))}</p>
+            <p class="privacy-note" role="note">${esc(t(lang, 'participantsPrivacy'))}</p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="add-participant-btn">+ ${esc(
             t(lang, 'addParticipantBtn')
@@ -1500,6 +1620,7 @@
       store = createInitialStore();
       store.lang = prevLang;
       store.state = createBlankState();
+      store.isCustom = true;
       store.baselineSessions = [];
       store.selectedSessionId = null;
       store.activeTab = 'schedule';
@@ -1508,6 +1629,49 @@
       document.getElementById('tabs-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     document.getElementById('new-event-btn').addEventListener('click', startNewEvent);
+    const about = document.getElementById('about');
+    about.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.id === 'export-data-btn') {
+        const data = { app: 'BIRGE', version: 2, exportedAt: new Date().toISOString(), state: store.state, baselineSessions: store.baselineSessions };
+        const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'birge-' + (store.state.event.date || 'event') + '.json';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } else if (btn.id === 'delete-data-btn') {
+        if (!window.confirm(t(store.lang, 'deleteConfirm'))) return;
+        const prevLang = store.lang;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_e) { /* storage unavailable */ }
+        store = createInitialStore();
+        store.lang = prevLang;
+        commitAndRender();
+        showToast(t(store.lang, 'deletedToast'));
+      }
+    });
+    about.addEventListener('change', (e) => {
+      if (e.target.id !== 'import-data-input' || !e.target.files[0]) return;
+      const input = e.target;
+      input.files[0].text().then((raw) => {
+        const data = JSON.parse(raw);
+        const st = data && data.state;
+        const ok = st && st.event && typeof st.event === 'object' && ['sessions', 'rooms', 'resources', 'participants'].every((k) => Array.isArray(st[k]));
+        if (!ok) throw new Error('invalid');
+        const prevLang = store.lang;
+        store = createInitialStore();
+        store.lang = prevLang;
+        store.state = st;
+        store.baselineSessions = Array.isArray(data.baselineSessions) ? data.baselineSessions : deepClone(st.sessions);
+        store.selectedSessionId = st.sessions[0] ? st.sessions[0].id : null;
+        store.isCustom = true;
+        commitAndRender();
+        showToast(t(store.lang, 'importedToast'));
+      }).catch(() => showToast(t(store.lang, 'importError'))).finally(() => { input.value = ''; });
+    });
     document.getElementById('hero-new-event').addEventListener('click', startNewEvent);
 
     // Accessible Tabs (click + arrow keys)
