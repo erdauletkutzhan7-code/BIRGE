@@ -26,8 +26,8 @@
   const STORY = {
     ru: {
       eyebrow: 'Доступное событие начинается с проверяемого плана',
-      title: 'Каждый участник в программе. Каждый барьер — в работе.',
-      lead: 'Организатору нужно согласовать залы, время и ресурсы с обязательными условиями участия. BIRGE рассчитывает допустимые изменения, показывает причины и пересчитывает план при сбое.',
+      title: 'Найдите барьеры участия детей до начала мероприятия.',
+      lead: 'BIRGE сверяет программу, залы и ресурсы с обязательными условиями каждого участника, показывает, что мешает, и выдаёт план действий и печатный план для команды. Никого не исключаем ради удобного расписания.',
       proofTitle: 'План, который можно проверить',
       proofText: 'Детерминированная оптимизация ограничений. Без чат-бота, каталога и выдуманных рекомендаций. Решение остаётся за организатором.',
       start: 'Запустить демо · до 90 секунд', explore: 'Изучить рабочую панель',
@@ -50,8 +50,8 @@
     },
     kk: {
       eyebrow: 'Қолжетімді іс-шара тексерілетін жоспардан басталады',
-      title: 'Әр қатысушы бағдарламада. Әр кедергі назарда.',
-      lead: 'Ұйымдастырушы залдарды, уақытты және ресурстарды қатысудың міндетті талаптарымен сәйкестендіреді. BIRGE мүмкін өзгерістерді есептеп, себептерін көрсетеді және жағдай өзгерсе жоспарды қайта есептейді.',
+      title: 'Балалардың қатысуына кедергілерді іс-шара басталмай тұрып табыңыз.',
+      lead: 'BIRGE бағдарламаны, залдар мен ресурстарды әр қатысушының міндетті шарттарымен салыстырады, не кедергі келтіретінін көрсетеді және командаға іс-қимыл жоспары мен басып шығаруға арналған жоспар береді. Ыңғайлы кесте үшін ешкім шеттетілмейді.',
       proofTitle: 'Тексеруге болатын жоспар',
       proofText: 'Шектеулерге негізделген детерминдік оңтайландыру. Чат-бот та, каталог та емес. Соңғы шешімді ұйымдастырушы қабылдайды.',
       start: 'Демоны бастау · 90 секундқа дейін', explore: 'Жұмыс панелін қарау',
@@ -355,6 +355,13 @@
     });
     document.getElementById('guide-start').textContent = story.start;
     document.getElementById('hero-explore').textContent = story.explore;
+    ['entryNewTitle', 'entryNewText', 'entryDemoTitle', 'entryDemoText'].forEach((key) => {
+      document.getElementById(key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())).textContent = t(lang, key);
+    });
+    document.getElementById('hero-new-event').textContent = t(lang, 'entryNewBtn');
+    document.getElementById('hero-steps').innerHTML = [1, 2, 3]
+      .map((n) => `<li><span class="step-num">0${n}</span><strong>${esc(t(lang, 'howStep' + n))}</strong><p>${esc(t(lang, 'howStep' + n + 'Text'))}</p></li>`)
+      .join('');
     renderGuide();
     document.documentElement.lang = lang;
     document.title = t(lang, 'appTitle');
@@ -1487,7 +1494,7 @@
       showToast(t(store.lang, 'resetToast'));
     });
 
-    document.getElementById('new-event-btn').addEventListener('click', () => {
+    const startNewEvent = () => {
       if (!window.confirm(t(store.lang, 'newEventConfirm'))) return;
       const prevLang = store.lang;
       store = createInitialStore();
@@ -1498,7 +1505,10 @@
       store.activeTab = 'schedule';
       commitAndRender();
       showToast(t(store.lang, 'newEventToast'));
-    });
+      document.getElementById('tabs-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    document.getElementById('new-event-btn').addEventListener('click', startNewEvent);
+    document.getElementById('hero-new-event').addEventListener('click', startNewEvent);
 
     // Accessible Tabs (click + arrow keys)
     const tabNav = document.getElementById('tabs-nav');

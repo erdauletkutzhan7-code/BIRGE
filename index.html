@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>BIRGE — Инклюзивный оптимизатор мероприятий</title>
-    <link rel="stylesheet" href="styles.css?v=stage3a" />
+    <link rel="stylesheet" href="styles.css?v=stage4a" />
   </head>
   <body>
     <a href="#main-content" id="skip-link" class="skip-link">Перейти к основному содержанию</a>
@@ -58,9 +58,23 @@
           <p class="eyebrow" id="hero-eyebrow"></p>
           <h2 id="hero-title"></h2>
           <p id="hero-lead"></p>
-          <div class="hero-actions"><button type="button" class="btn btn-primary" id="guide-start"></button><a class="hero-link" href="#panel-overview" id="hero-explore"></a></div>
         </div>
-        <div class="hero-proof"><span class="hero-proof-icon" aria-hidden="true">↗</span><strong id="hero-proof-title"></strong><p id="hero-proof-text"></p></div>
+        <div class="hero-entry">
+          <article class="entry-card entry-primary">
+            <span class="entry-num">A</span>
+            <h3 id="entry-new-title"></h3>
+            <p id="entry-new-text"></p>
+            <button type="button" class="btn btn-primary" id="hero-new-event"></button>
+          </article>
+          <article class="entry-card">
+            <span class="entry-num">B</span>
+            <h3 id="entry-demo-title"></h3>
+            <p id="entry-demo-text"></p>
+            <button type="button" class="btn btn-secondary" id="guide-start"></button>
+          </article>
+        </div>
+        <ol class="hero-steps" id="hero-steps"></ol>
+        <div class="hero-proof"><span class="hero-proof-icon" aria-hidden="true">↗</span><strong id="hero-proof-title"></strong><p id="hero-proof-text"></p><a class="hero-link" href="#tabs-nav" id="hero-explore"></a></div>
       </section>
       <section class="guide" id="demo-guide" aria-live="polite" aria-labelledby="guide-title"></section>
       <div class="privacy-bar" role="note">
@@ -90,7 +104,7 @@
     <div id="toast-visual" class="toast" hidden></div>
 
     <script src="logic.js"></script>
-    <script src="i18n.js?v=stage3a"></script>
-    <script src="app.js?v=stage3a"></script>
+    <script src="i18n.js?v=stage4a"></script>
+    <script src="app.js?v=stage4a"></script>
   </body>
 </html>
