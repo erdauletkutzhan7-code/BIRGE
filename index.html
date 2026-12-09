@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BIRGE — Инклюзивный оптимизатор мероприятий</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a href="#main-content" id="skip-link" class="skip-link">Перейти к основному содержанию</a>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 12.5C4 8.5 7.2 5.5 11.2 5.5C15.2 5.5 18.4 8.5 18.4 12.5C18.4 16.5 15.2 19.5 11.2 19.5"
+                stroke="#FFFFFF"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <circle cx="11.2" cy="12.5" r="2.6" fill="#A7F3D0" />
+              <path
+                d="M15.5 7.5L19.8 11.8L15.5 16.1"
+                stroke="#A7F3D0"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">BIRGE</h1>
+            <p class="brand-sub" id="brand-sub">Платформа устранения барьеров участия</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div id="header-approval-pill" class="header-pill warn" role="status" aria-live="polite"></div>
+
+          <div class="lang-group" role="group" aria-label="Выбор языка / Тілді таңдау">
+            <button type="button" id="lang-ru" class="lang-btn" aria-pressed="true">RU</button>
+            <button type="button" id="lang-kk" class="lang-btn" aria-pressed="false">ҚАЗ</button>
+          </div>
+
+          <button type="button" id="reset-demo-btn" class="btn btn-ghost-light btn-sm">
+            Сбросить демо
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="container" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow"></p>
+          <h2 id="hero-title"></h2>
+          <p id="hero-lead"></p>
+          <div class="hero-actions"><button type="button" class="btn btn-primary" id="guide-start"></button><a class="hero-link" href="#panel-overview" id="hero-explore"></a></div>
+        </div>
+        <div class="hero-proof"><span class="hero-proof-icon" aria-hidden="true">↗</span><strong id="hero-proof-title"></strong><p id="hero-proof-text"></p></div>
+      </section>
+      <section class="guide" id="demo-guide" aria-live="polite" aria-labelledby="guide-title"></section>
+      <div class="privacy-bar" role="note">
+        <span id="privacy-text"></span>
+      </div>
+
+      <section aria-label="Ключевые показатели" id="kpi-strip" class="kpi-grid"></section>
+
+      <div id="invalidation-region" aria-live="assertive"></div>
+
+      <nav class="tabs-nav" role="tablist" aria-label="Разделы управления" id="tabs-nav">
+        <button type="button" role="tab" class="tab-btn" id="tab-btn-overview" data-tab="overview" aria-selected="true" aria-controls="panel-overview"></button>
+        <button type="button" role="tab" class="tab-btn" id="tab-btn-schedule" data-tab="schedule" aria-selected="false" aria-controls="panel-schedule"></button>
+        <button type="button" role="tab" class="tab-btn" id="tab-btn-venues" data-tab="venues" aria-selected="false" aria-controls="panel-venues"></button>
+        <button type="button" role="tab" class="tab-btn" id="tab-btn-participants" data-tab="participants" aria-selected="false" aria-controls="panel-participants"></button>
+      </nav>
+
+      <section id="panel-overview" role="tabpanel" aria-labelledby="tab-btn-overview"></section>
+      <section id="panel-schedule" role="tabpanel" aria-labelledby="tab-btn-schedule" hidden></section>
+      <section id="panel-venues" role="tabpanel" aria-labelledby="tab-btn-venues" hidden></section>
+      <section id="panel-participants" role="tabpanel" aria-labelledby="tab-btn-participants" hidden></section>
+    </main>
+
+    <div id="toast-region" aria-live="polite" class="sr-only"></div>
+    <div id="toast-visual" class="toast" hidden></div>
+
+    <script src="logic.js"></script>
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
